@@ -12,6 +12,8 @@ Srinivasa is currently in its early development stage. It can create screens wit
 
 The long-term goal is to develop Srinivasa into a library capable of visualizing mathematical objects, plotting functions, creating animations, and eventually simulating physical systems.
 
+Srinivasa is an experimental project under active development. Its APIs and internal architecture may change significantly between releases.
+
 ## Current Features
 
 - Create screens with customizable dimensions.
@@ -32,7 +34,7 @@ To build Srinivasa, you need:
 
 ## Building from Source
 
-Make sure the required dependencies are installed.
+Make sure the required dependencies are installed on your system.
 
 Clone the repository:
 
@@ -104,6 +106,7 @@ Srinivasa/
 ├── CMakeLists.txt
 ├── README.md
 ├── LICENSE
+├── THIRD_PARTY_NOTICES.md
 ├── .gitignore
 │
 ├── include/
@@ -126,6 +129,19 @@ Srinivasa/
     └── main.cpp
 ```
 
+## Third-Party Dependencies
+
+Srinivasa uses the following third-party libraries:
+
+| Library | Purpose | License |
+|---|---|---|
+| SDL3 | Window management and event handling | zlib |
+| Cairo | 2D graphics rendering | LGPL 2.1 or MPL 1.1 |
+
+These libraries are developed and maintained by their respective authors and organizations. They retain their original licenses.
+
+For additional licensing information, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Planned Features
 
 - Geometric primitives such as points, lines, and circles.
@@ -137,6 +153,25 @@ Srinivasa/
 
 These are planned features and are not yet implemented.
 
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome.
+
+If you want to contribute:
+
+1. Fork the repository.
+2. Create a new branch for your changes.
+3. Make your changes and test them.
+4. Submit a pull request describing your changes.
+
+For major changes, please open an issue first to discuss the proposed modification.
+
 ## License
 
-Srinivasa is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Srinivasa is licensed under the **MIT License**.
+
+You are free to use, modify, and distribute Srinivasa under the terms of the MIT License.
+
+See the [LICENSE](LICENSE) file for the complete license text.
+
+Third-party dependencies retain their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.

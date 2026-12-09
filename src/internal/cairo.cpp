@@ -1,33 +1,33 @@
 #include "cairo.hpp"
 #include <cairo/cairo.h>
+#include <string>
 #include <stdexcept>
 
-srn::CairoSurface::CairoSurface(cairo_surface_t* surfaceI,cairo_t* crI){
-    if(surfaceI == nullptr) throw std::invalid_argument("nullptr passed\n");
-    surface = surfaceI;
-
-    if(crI == nullptr)   throw std::invalid_argument("nullptr passed\n");
-    cr = crI;
+srn::CairoSurface::CairoSurface(int width,int height,Color color){
+    surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32,width,height);
+    cr = cairo_create(surface);
+    paintSurface(color);
 }
 
-cairo_surface_t* srn::CairoSurface::getSurface(){
-    return surface;
+void srn::CairoSurface::toPng(std::string fileName){
+    cairo_surface_write_to_png(surface,fileName.c_str());
 }
 
-cairo_t* srn::CairoSurface::getCr(){
-    return cr;
+void srn::CairoSurface::paintSurface(Color color){
+    cairo_set_source_rgba(cr,color.r,color.g,color.b,color.a);
+    cairo_paint(cr);
 }
 
-void srn::CairoSurface::updateSurface(cairo_surface_t* surfaceI){
-    if(surfaceI == surface) return;
-    if(surface != nullptr) cairo_surface_destroy(surface);
-    surface = surfaceI;
+unsigned char* srn::CairoSurface::getPixels(){
+    return cairo_image_surface_get_data(surface);
 }
 
-void srn::CairoSurface::updateCr(cairo_t* crI){
-    if(cr == crI) return;
-    if(cr != nullptr) cairo_destroy(cr);
-    cr = crI;
+int srn::CairoSurface::getStride(){
+    return cairo_image_surface_get_stride(surface);
+}
+
+void srn::CairoSurface::stop(){
+    cairo_surface_flush(surface);
 }
 
 srn::CairoSurface::~CairoSurface(){

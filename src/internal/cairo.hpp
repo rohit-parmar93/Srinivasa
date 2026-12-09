@@ -1,4 +1,6 @@
 #pragma once
+#include <string>
+#include "srinivasa/color.hpp"
 #include <cairo/cairo.h>
 
 namespace srn{
@@ -8,15 +10,19 @@ namespace srn{
 
         public:
             CairoSurface() = default;
-            CairoSurface(cairo_surface_t* surfaceI,cairo_t* cr);
+            CairoSurface(int width,int height,Color color);
 
             CairoSurface(const CairoSurface&) = delete;
             CairoSurface& operator=(const CairoSurface&) = delete;
 
-            cairo_surface_t* getSurface();
-            void updateSurface(cairo_surface_t* surfaceI);
-            cairo_t* getCr();
-            void updateCr(cairo_t* crI);
+            void toPng(std::string fileName);
+            void paintSurface(Color color);
+
+            unsigned char* getPixels();
+            int getStride();
+
+            void stop();
+
             ~CairoSurface();
     };
 }

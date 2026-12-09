@@ -64,7 +64,7 @@ void srn::Screen::save(std::string fileName){
 }
 
 void srn::Screen::show(std::string windowTitle){
-    impl->renderer.draw(windowTitle);
+    impl->renderer.show(windowTitle);
 }
 
 srn::Screen::~Screen(){}

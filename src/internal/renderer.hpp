@@ -14,9 +14,7 @@ namespace srn{
         public:
             Renderer(int w,int h,Color c);
             void updateColor(Color c);
-            void paintSurface();
-            void sdlSetup(std::string windowTitle);
-            void draw(std::string windowTitle);
+            void show(std::string windowtitle);
             void toPNG(std::string fileName);
     };
 }

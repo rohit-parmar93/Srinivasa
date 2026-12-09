@@ -10,55 +10,60 @@ srn::SdlWindow::SdlWindow(){
     count++;
 }
 
-srn::SdlWindow::SdlWindow(SDL_Window* windowI,SDL_Renderer *rendererI,SDL_Texture* textureI){
-    if(windowI == nullptr || rendererI == nullptr || textureI == nullptr){
-        throw std::invalid_argument("nullptr passed\n" + (std::string)SDL_GetError());
+void srn::SdlWindow::setup(std::string windowTitle,int width,int height){
+    if(!SDL_Init(SDL_INIT_VIDEO)){
+        throw std::runtime_error("SDL init video fails : " + (std::string)SDL_GetError());
     }
 
-    window = windowI;
-    renderer = rendererI;
-    texture = textureI;
-
-    count++;
-}
-
-SDL_Window* srn::SdlWindow::getWindow(){
-    return window;
-}
-
-SDL_Renderer* srn::SdlWindow::getRenderer(){
-    return renderer;
-}
-
-SDL_Texture* srn::SdlWindow::getTexture(){
-    return texture;
-}
-
-void srn::SdlWindow::updateWindow(SDL_Window* windowI){
-    if(windowI == nullptr){
-        throw std::invalid_argument("nullptr passed\n" + (std::string)SDL_GetError());
+    window = SDL_CreateWindow(windowTitle.c_str(),width,height,0);
+    if(window == nullptr){
+        throw std::runtime_error("window creation failed : " + (std::string)SDL_GetError());
     }
-    if(window == windowI)   return;
-    if(window != nullptr) SDL_DestroyWindow(window);
-    window = windowI;
+
+    renderer = SDL_CreateRenderer(window,nullptr);
+    if(renderer == nullptr){
+        throw std::runtime_error("renderer creation failed : " + (std::string)SDL_GetError());
+    }
+
+    texture = SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,width,height);
+    if(texture == nullptr){
+        throw std::runtime_error("texture creation failed : " + (std::string)SDL_GetError());
+    }
 }
 
-void srn::SdlWindow::updateRenderer(SDL_Renderer* rendererI){
-    if(rendererI == nullptr){
-        throw std::invalid_argument("nullptr passed\n" + (std::string)SDL_GetError());
+void srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stride,int height,int width){
+    setup(windowTitle,width,height);
+
+    bool running = true;
+    while(running){
+        SDL_Event e;
+        while(SDL_PollEvent(&e)){
+            if(e.type == SDL_EVENT_QUIT) running = false;
+        }
+
+        SDL_UpdateTexture(texture, nullptr, pixels, stride);
+        SDL_RenderTexture(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
     }
-    if(renderer == rendererI) return;
-    if(renderer != nullptr) SDL_DestroyRenderer(renderer);
-    renderer = rendererI;
+
+    close();
 }
 
-void srn::SdlWindow::updateTexture(SDL_Texture* textureI){
-    if(textureI == nullptr){
-        throw std::invalid_argument("nullptr passed\n" + (std::string)SDL_GetError());
+void srn::SdlWindow::close(){
+    if(texture != nullptr){
+        SDL_DestroyTexture(texture);
+        texture = nullptr;
     }
-    if(texture == textureI) return;
-    if(texture != nullptr) SDL_DestroyTexture(texture);
-    texture = textureI;
+
+    if(renderer != nullptr){
+        SDL_DestroyRenderer(renderer);
+        renderer = nullptr;
+    }
+
+    if(window != nullptr){
+        SDL_DestroyWindow(window);
+        window = nullptr;
+    }
 }
 
 srn::SdlWindow::~SdlWindow(){
@@ -76,6 +81,7 @@ srn::SdlWindow::~SdlWindow(){
         SDL_DestroyWindow(window);
         window = nullptr;
     }
+    
     count--;
     if(count == 0){
         SDL_Quit();
