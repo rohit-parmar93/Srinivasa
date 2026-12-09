@@ -1,5 +1,4 @@
 #include "renderer.hpp"
-#include <SDL3/SDL.h>
 #include <stdexcept>
 #include <string>
 
