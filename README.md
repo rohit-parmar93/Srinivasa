@@ -37,7 +37,7 @@ Make sure the required dependencies are installed.
 Clone the repository:
 
 ```bash
-git clone https://github.com/rohit-parmar03/Srinivasa.git
+git clone https://github.com/rohit-parmar93/Srinivasa.git
 ```
 
 Navigate into the project directory:

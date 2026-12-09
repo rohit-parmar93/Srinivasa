@@ -31,6 +31,7 @@ void srn::Renderer::sdlSetup(std::string WindowTitle){
 void srn::Renderer::draw(std::string windowtitle){
     sdlSetup(windowtitle);
     bool running = true;
+    paintSurface();
     while(running){
         SDL_Event e;
         while(SDL_PollEvent(&e)){

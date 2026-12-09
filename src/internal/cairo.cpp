@@ -6,7 +6,7 @@ srn::CairoSurface::CairoSurface(cairo_surface_t* surfaceI,cairo_t* crI){
     if(surfaceI == nullptr) throw std::invalid_argument("nullptr passed\n");
     surface = surfaceI;
 
-    if(cr == nullptr)   throw std::invalid_argument("nullptr passed\n");
+    if(crI == nullptr)   throw std::invalid_argument("nullptr passed\n");
     cr = crI;
 }
 
