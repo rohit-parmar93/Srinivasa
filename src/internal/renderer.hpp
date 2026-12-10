@@ -13,8 +13,9 @@ namespace srn{
 
         public:
             Renderer(int w,int h,Color c);
+            bool surfaceReady();
             void updateColor(Color c);
-            void show(std::string windowtitle);
-            void toPNG(std::string fileName);
+            bool show(std::string windowtitle);
+            bool toPNG(std::string fileName);
     };
 }

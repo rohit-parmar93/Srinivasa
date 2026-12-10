@@ -33,6 +33,10 @@ srn::Screen::Screen(int w,int h,PixelPoint OriginI,double scaleI,Color colorI) :
 srn::Screen::Screen(int w,int h) : impl(std::make_unique<Impl>(w, h, PixelPoint{w/2.0,h/2.0}, 10.0, srn::Color{1.0,1.0,1.0,1.0})){}
 srn::Screen::Screen() : impl(std::make_unique<Impl>(500, 500, PixelPoint{250.0,250.0}, 10.0, srn::Color(1.0,1.0,1.0,1.0))){}
 
+bool srn::Screen::surfaceReady(){
+    return impl->renderer.surfaceReady();
+}
+
 void srn::Screen::updateScale(double scaleI){
     if(scaleI<=0 || !std::isfinite(scaleI))   throw std::invalid_argument("invalid scael, given");
     else    impl->scale = scaleI;
@@ -59,12 +63,12 @@ srn::Point srn::Screen::toPoint(PixelPoint P){
     return Point(xPoint,yPoint);
 }
 
-void srn::Screen::save(std::string fileName){
-    impl->renderer.toPNG(fileName);
+bool srn::Screen::save(std::string fileName){
+    return impl->renderer.toPNG(fileName);
 }
 
-void srn::Screen::show(std::string windowTitle){
-    impl->renderer.show(windowTitle);
+bool srn::Screen::show(std::string windowTitle){
+    return impl->renderer.show(windowTitle);
 }
 
 srn::Screen::~Screen(){}

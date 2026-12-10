@@ -17,6 +17,8 @@ namespace srn{
             Screen(const Screen&) = delete;
             Screen& operator=(const Screen&) = delete;
 
+            bool surfaceReady();
+
             void updateScale(double scaleI);
             void updateOrigin(PixelPoint OriginI);
             void updateColor(Color colorI);
@@ -24,8 +26,8 @@ namespace srn{
             Point toPoint(PixelPoint P);
             PixelPoint toPixel(Point P);
             // void add(Object* obj);
-            void show(std::string windowTitle);
-            void save(std::string fileName);
+            bool show(std::string windowTitle);
+            bool save(std::string fileName);
 
             ~Screen();
     };
