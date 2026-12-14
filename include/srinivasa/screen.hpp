@@ -1,6 +1,8 @@
 #pragma once
-#include "coordinates.hpp"
+#include "point.hpp"
+#include "pixelPoint.hpp"
 #include "color.hpp"
+#include "screenConfig.hpp"
 #include <string>
 #include <memory>
 
@@ -11,23 +13,29 @@ namespace srn{
 
         public:
             Screen();
-            Screen(int wI, int hI, PixelPoint originI, double scaleI, Color colorI);
+            Screen(int wI, int hI, double scaleI, PixelPoint originI, Color colorI);
             Screen(int wI, int hI);
+            Screen(screenConfig scnCfg, PixelPoint originI, Color colorI);
+            Screen(screenConfig scnCfg);
 
             Screen(const Screen&) = delete;
             Screen& operator=(const Screen&) = delete;
 
-            bool surfaceReady();
+            bool surfaceReady() const;
 
             void updateScale(double scaleI);
-            void updateOrigin(PixelPoint OriginI);
-            void updateColor(Color colorI);
 
-            Point toPoint(PixelPoint P);
-            PixelPoint toPixel(Point P);
+            void updateOrigin(PixelPoint OriginI);
+            void updateOrigin(double xI,double yI);
+
+            void updateColor(Color colorI);
+            void updateColor(double r,double g,double b,double a);
+
+            Point toPoint(const PixelPoint &P) const;
+            PixelPoint toPixel(const Point &P) const;
             // void add(Object* obj);
-            bool show(std::string windowTitle);
-            bool save(std::string fileName);
+            bool show(const std::string windowTitle) const;
+            bool save(const std::string fileName) const;
 
             ~Screen();
     };

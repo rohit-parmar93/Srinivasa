@@ -8,7 +8,7 @@ namespace srn{
         cairo_surface_t* surface = nullptr;
         cairo_t* cr = nullptr;
         
-        bool cairoWorks = false;
+        bool isReady = false;
         void clearCairo();
 
         public:
@@ -18,15 +18,18 @@ namespace srn{
             CairoSurface(const CairoSurface&) = delete;
             CairoSurface& operator=(const CairoSurface&) = delete;
 
-            bool surfaceReady();
+            bool surfaceReady() const;
 
-            bool toPng(std::string fileName);
-            bool paintSurface(Color color);
+            bool toPng(std::string fileName) const;
+            bool paintSurface(Color color) const;
 
-            unsigned char* getPixels();
-            int getStride();
+            unsigned char* getPixels() const;
+            int getStride() const;
 
-            void stop();
+            int getWidth() const;
+            int getHeight() const;
+
+            bool stop() const;
 
             ~CairoSurface();
     };

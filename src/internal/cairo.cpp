@@ -14,21 +14,20 @@ srn::CairoSurface::CairoSurface(int width,int height,Color color){
             clearCairo();
         }
         else{
-            cairoWorks = true;
+            isReady = true;
             if(paintSurface(color) == false){
                 clearCairo();
             }
-            else cairoWorks = true; 
         }
     }
 }
 
-bool srn::CairoSurface::surfaceReady(){
-    return cairoWorks;
+bool srn::CairoSurface::surfaceReady() const {
+    return isReady;
 }
 
 void srn::CairoSurface::clearCairo(){
-    cairoWorks = false;
+    isReady = false;
 
     if(cr != nullptr){
         cairo_destroy(cr);
@@ -41,10 +40,10 @@ void srn::CairoSurface::clearCairo(){
     }
 }
 
-bool srn::CairoSurface::paintSurface(Color color){
-    if(cairoWorks == false) return false;
+bool srn::CairoSurface::paintSurface(Color color) const {
+    if(isReady == false) return false;
 
-    cairo_set_source_rgba(cr,color.r,color.g,color.b,color.a);
+    cairo_set_source_rgba(cr,color.getR(),color.getG(),color.getB(),color.getA());
     cairo_paint(cr);
 
     if(cairo_status(cr) != CAIRO_STATUS_SUCCESS){
@@ -54,8 +53,8 @@ bool srn::CairoSurface::paintSurface(Color color){
     return true;
 }
 
-bool srn::CairoSurface::toPng(std::string fileName){
-    if(cairoWorks == false){
+bool srn::CairoSurface::toPng(std::string fileName) const {
+    if(isReady == false){
         return false;
     }
 
@@ -66,16 +65,36 @@ bool srn::CairoSurface::toPng(std::string fileName){
     return true;
 }
 
-unsigned char* srn::CairoSurface::getPixels(){
+unsigned char* srn::CairoSurface::getPixels() const {
+    if(isReady == false) return nullptr;
+
     return cairo_image_surface_get_data(surface);
 }
 
-int srn::CairoSurface::getStride(){
+int srn::CairoSurface::getStride() const {
+    if(isReady == false) return 0;
+    
     return cairo_image_surface_get_stride(surface);
 }
 
-void srn::CairoSurface::stop(){
+bool srn::CairoSurface::stop() const {
+    if(isReady == false) return false;
+    
+
     cairo_surface_flush(surface);
+    return true;
+}
+
+int srn::CairoSurface::getWidth() const{
+    if(isReady == false)    return 0;
+
+    return cairo_image_surface_get_width(surface);
+}
+
+int srn::CairoSurface::getHeight() const{
+    if(isReady == false)    return 0;
+
+    return cairo_image_surface_get_height(surface);
 }
 
 srn::CairoSurface::~CairoSurface(){

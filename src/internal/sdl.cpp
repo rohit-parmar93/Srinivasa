@@ -10,7 +10,7 @@ srn::SdlWindow::SdlWindow(){
     count++;
 }
 
-bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height){
+bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height ){
     if(!SDL_Init(SDL_INIT_VIDEO)){
         return false;
     }
@@ -36,7 +36,7 @@ bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height){
     return true;
 }
 
-bool srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stride,int height,int width){
+bool srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stride,int width,int height){
     if(setupSdl(windowTitle,width,height) == false) return false;
 
     bool running = true;
@@ -47,14 +47,17 @@ bool srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stri
         }
 
         if(SDL_UpdateTexture(texture, nullptr, pixels, stride) == false){
+            clearSdl();
             return false;
         }
         
         if(SDL_RenderTexture(renderer, texture, nullptr, nullptr) == false){
+            clearSdl();
             return false;
         }
 
         if(SDL_RenderPresent(renderer) == false){
+            clearSdl();
             return false;
         }
     }

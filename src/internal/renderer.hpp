@@ -1,3 +1,4 @@
+#pragma once
 #include "sdl.hpp"
 #include "cairo.hpp"
 #include "srinivasa/color.hpp"
@@ -5,16 +6,13 @@
 
 namespace srn{
     class Renderer{
-        int width;
-        int height;
-        Color color;
         srn::CairoSurface cairo;
         srn::SdlWindow sdl;
 
         public:
-            Renderer(int w,int h,Color c);
+            Renderer(int width,int height,Color c);
             bool surfaceReady();
-            void updateColor(Color c);
+            bool updateColor(Color c);
             bool show(std::string windowtitle);
             bool toPNG(std::string fileName);
     };

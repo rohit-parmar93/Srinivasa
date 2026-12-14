@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(srinivasa VERSION 0.0.1 LANGUAGES CXX)
+project(srinivasa VERSION 0.0.3 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -9,7 +9,9 @@ pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
 
 add_library(srinivasa
     src/color.cpp
-    src/coordinates.cpp
+    src/point.cpp
+    src/pixelPoint.cpp
+    src/screenConfig.cpp
     src/screen.cpp
     src/internal/cairo.cpp
     src/internal/sdl.cpp

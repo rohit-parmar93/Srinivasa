@@ -4,70 +4,60 @@
 #include <cmath>
 #include <string>
 
-int checkSize(int val,std::string name){
-    if(val<=0){
-        throw std::invalid_argument(name + "must be greater than 0");
-    }
-    return val;
-}
-
-double checkSize(double val,std::string name){
-    if(val<=0){
-        throw std::invalid_argument(name + "must be greater than 0");
-    }
-    return val;
-}
-
 struct srn::Screen::Impl{
-    int width;
-    int height;
+    screenConfig scnCfg;
     PixelPoint Origin;
-    double scale;
     Color color;
     Renderer renderer;
-    Impl(int w, int h,PixelPoint OriginI,double scaleI, Color c) : width(checkSize(w,"width")), height(checkSize(h,"height")), Origin(OriginI.x,OriginI.y), scale(checkSize(scaleI,"scale")), color(c.r,c.g,c.b,c.a), renderer(w, h, c){}
+    Impl(screenConfig scnCfgI, PixelPoint OriginI, Color c) :scnCfg(scnCfgI), Origin(OriginI.getX(),OriginI.getY()), color(c.getR(),c.getG(),c.getB(),c.getA()), renderer(scnCfg.getWidth(),scnCfg.getHeight(),c){}
 };
 
-srn::Screen::Screen(int w,int h,PixelPoint OriginI,double scaleI,Color colorI) : impl(std::make_unique<Impl>(w, h, OriginI,scaleI, colorI)){}
+srn::Screen::Screen(int w, int h, double scaleI, PixelPoint OriginI, Color colorI) : Screen(screenConfig{w, h, scaleI}, OriginI, colorI){}
 
-srn::Screen::Screen(int w,int h) : impl(std::make_unique<Impl>(w, h, PixelPoint{w/2.0,h/2.0}, 10.0, srn::Color{1.0,1.0,1.0,1.0})){}
-srn::Screen::Screen() : impl(std::make_unique<Impl>(500, 500, PixelPoint{250.0,250.0}, 10.0, srn::Color(1.0,1.0,1.0,1.0))){}
+srn::Screen::Screen(int w,int h): Screen(screenConfig{w,h}, PixelPoint{w/2.0,h/2.0}, Color{}){}
+srn::Screen::Screen():Screen(screenConfig{}){}
 
-bool srn::Screen::surfaceReady(){
+srn::Screen::Screen(screenConfig scnCfgI) : Screen(scnCfgI,{scnCfgI.getWidth()/2.0,scnCfgI.getHeight()/2.0},Color{}){}
+srn::Screen::Screen(screenConfig scnCfgI, PixelPoint OriginI, Color colorI) : impl(std::make_unique<Impl>(scnCfgI, OriginI, colorI)){}
+
+bool srn::Screen::surfaceReady() const {
     return impl->renderer.surfaceReady();
 }
 
 void srn::Screen::updateScale(double scaleI){
-    if(scaleI<=0 || !std::isfinite(scaleI))   throw std::invalid_argument("invalid scael, given");
-    else    impl->scale = scaleI;
+    impl->scnCfg.updateScale(scaleI);
 }
 
 void srn::Screen::updateOrigin(PixelPoint OriginI){
-    impl->Origin = OriginI;
+    impl->Origin.update(OriginI.getX(),OriginI.getY());
+}
+
+void srn::Screen::updateOrigin(double xI,double yI){
+    impl->Origin.update(xI,yI);
 }
 
 void srn::Screen::updateColor(Color colorI){
-    impl->color = colorI;
+    impl->color.update(colorI);
     impl->renderer.updateColor(impl->color);
 }
 
-srn::PixelPoint srn::Screen::toPixel(Point P){
-    double xPixel = impl->Origin.x + P.x * impl->scale;
-    double yPixel = impl->Origin.y - P.y * impl->scale;
+srn::PixelPoint srn::Screen::toPixel(const Point &P) const {
+    double xPixel = impl->Origin.getX() + P.getX() * impl->scnCfg.getScale();
+    double yPixel = impl->Origin.getY() - P.getY() * impl->scnCfg.getScale();
     return PixelPoint(xPixel,yPixel);
 }
 
-srn::Point srn::Screen::toPoint(PixelPoint P){
-    double xPoint = (P.x - impl->Origin.x) / impl->scale;
-    double yPoint = (impl->Origin.y - P.y) / impl->scale;
+srn::Point srn::Screen::toPoint(const PixelPoint &P) const {
+    double xPoint = (P.getX() - impl->Origin.getX()) / impl->scnCfg.getScale();
+    double yPoint = (impl->Origin.getY() - P.getY()) / impl->scnCfg.getScale();
     return Point(xPoint,yPoint);
 }
 
-bool srn::Screen::save(std::string fileName){
+bool srn::Screen::save(const std::string fileName) const {
     return impl->renderer.toPNG(fileName);
 }
 
-bool srn::Screen::show(std::string windowTitle){
+bool srn::Screen::show(const std::string windowTitle) const {
     return impl->renderer.show(windowTitle);
 }
 
