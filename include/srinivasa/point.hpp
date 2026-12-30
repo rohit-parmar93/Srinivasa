@@ -7,9 +7,9 @@ namespace srn{
 
         public:
             Point() = default;
-            Point(double x,double y);
+            Point(double x, double y);
             double getX() const;
             double getY() const;
-            void update(double xI,double yI);
+            void update(double xI, double yI);
     };
 }

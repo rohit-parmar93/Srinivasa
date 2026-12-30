@@ -1,9 +1,12 @@
 #include "srinivasa/screenConfig.hpp"
 #include <stdexcept>
 #include <cmath>
-#include <string>
 
-int srn::screenConfig::checkSize(int val,std::string type){
+int srn::screenConfig::checkSize(int val, const std::string& type){
+    if(!std::isfinite(val)){
+        throw std::invalid_argument("non finite " + type);
+    }
+
     if(val < 1){
         throw std::invalid_argument(type + " must be 1 or greater than 1, given " + std::to_string(val));
     }
@@ -13,7 +16,7 @@ int srn::screenConfig::checkSize(int val,std::string type){
 
 double srn::screenConfig::checkScale(double val){
     if(!std::isfinite(val)){
-        throw std::invalid_argument("invalid scale : a scale can't be NAN or INFINITY");
+        throw std::invalid_argument("non finite scale given\n");
     }
     if(val <= 0){
         throw std::invalid_argument("scale must be greater than 0, given " + std::to_string(val));
@@ -22,9 +25,7 @@ double srn::screenConfig::checkScale(double val){
     return val;
 }
 
-srn::screenConfig::screenConfig(int width,int height):width(checkSize(width,"width")),height(checkSize(height,"height")){}
-
-srn::screenConfig::screenConfig(int width,int height,double scale):width(checkSize(width,"width")),height(checkSize(height,"height")),scale(checkScale(scale)){}
+srn::screenConfig::screenConfig(int width,int height,double scale) : width(checkSize(width, "width")), height(checkSize(height, "height")), scale(checkScale(scale)){}
 
 int srn::screenConfig::getWidth() const{
     return width;

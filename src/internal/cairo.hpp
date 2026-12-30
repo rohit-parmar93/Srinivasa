@@ -13,7 +13,7 @@ namespace srn{
 
         public:
             CairoSurface() = default;
-            CairoSurface(int width,int height,Color color);
+            CairoSurface(int width, int height, Color color);
 
             CairoSurface(const CairoSurface&) = delete;
             CairoSurface& operator=(const CairoSurface&) = delete;

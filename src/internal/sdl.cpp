@@ -1,8 +1,5 @@
 #include "sdl.hpp"
-#include <SDL3/SDL.h>
-#include <iostream>
 #include <stdexcept>
-#include <string>
 
 int srn::SdlWindow::count = 0;
 
@@ -10,12 +7,12 @@ srn::SdlWindow::SdlWindow(){
     count++;
 }
 
-bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height ){
+bool srn::SdlWindow::setupSdl(std::string windowTitle, int width, int height ){
     if(!SDL_Init(SDL_INIT_VIDEO)){
         return false;
     }
 
-    window = SDL_CreateWindow(windowTitle.c_str(),width,height,0);
+    window = SDL_CreateWindow(windowTitle.c_str(), width, height, 0);
     if(window == nullptr){
         clearSdl();
         return false;
@@ -27,7 +24,7 @@ bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height ){
         return false;
     }
 
-    texture = SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,width,height);
+    texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, width, height);
     if(texture == nullptr){
         clearSdl();
         return false;
@@ -36,8 +33,8 @@ bool srn::SdlWindow::setupSdl(std::string windowTitle,int width,int height ){
     return true;
 }
 
-bool srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stride,int width,int height){
-    if(setupSdl(windowTitle,width,height) == false) return false;
+bool srn::SdlWindow::show(std::string windowTitle, unsigned char* pixels, int stride, int width, int height){
+    if(setupSdl(windowTitle, width, height) == false) return false;
 
     bool running = true;
     while(running){
@@ -60,6 +57,7 @@ bool srn::SdlWindow::show(std::string windowTitle,unsigned char* pixels,int stri
             clearSdl();
             return false;
         }
+        SDL_Delay(16);
     }
 
     clearSdl();

@@ -1,21 +1,12 @@
-# Third-Party Notices
+# Third-party notices
 
-Srinivasa uses the following third-party libraries:
+Srinivasa links against these libraries. Their source code and binaries are
+not included in this project, and each remains under its own license.
 
-## SDL3
-- Project: Simple DirectMedia Layer
-- Website: https://www.libsdl.org/
-- License: zlib License
-- Repository: https://github.com/libsdl-org/SDL
+| Library | Used for | License | Website |
+|---|---|---|---|
+| SDL3 | Window and display | zlib | https://libsdl.org |
+| Cairo | 2D drawing and PNG output | LGPL 2.1 or MPL 1.1 | https://cairographics.org |
 
-## Cairo
-- Project: Cairo Graphics
-- Website: https://www.cairographics.org/
-- License: LGPL 2.1 or MPL 1.1
-- Repository: https://gitlab.freedesktop.org/cairo/cairo
-
-## C++
-Srinivasa is written in C++. C++ itself is a programming language and does not impose a project license.
-
-## Srinivasa
-The original source code of Srinivasa is licensed under the MIT License, subject to the separate licenses of its third-party dependencies.
+If you distribute these libraries, or programs bundled with them, follow the
+terms of their licenses.

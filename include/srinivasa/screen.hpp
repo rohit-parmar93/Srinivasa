@@ -13,10 +13,12 @@ namespace srn{
 
         public:
             Screen();
-            Screen(int wI, int hI, double scaleI, PixelPoint originI, Color colorI);
-            Screen(int wI, int hI);
-            Screen(screenConfig scnCfg, PixelPoint originI, Color colorI);
-            Screen(screenConfig scnCfg);
+            Screen(screenConfig cfg, PixelPoint originI, Color colorI = Color());
+            Screen(screenConfig cfg, Color colorI = Color());
+
+            Screen(int wI, int hI, double scaleI, PixelPoint originI, Color colorI = Color());
+            Screen(int wI, int hI, double scaleI, Color colorI = Color());
+            Screen(int wI, int hI, Color colorI = Color());
 
             Screen(const Screen&) = delete;
             Screen& operator=(const Screen&) = delete;
@@ -26,16 +28,16 @@ namespace srn{
             void updateScale(double scaleI);
 
             void updateOrigin(PixelPoint OriginI);
-            void updateOrigin(double xI,double yI);
+            void updateOrigin(double xI, double yI);
 
             void updateColor(Color colorI);
-            void updateColor(double r,double g,double b,double a);
+            void updateColor(double r, double g, double b, double a = 1.0);
 
             Point toPoint(const PixelPoint &P) const;
             PixelPoint toPixel(const Point &P) const;
             // void add(Object* obj);
-            bool show(const std::string windowTitle) const;
-            bool save(const std::string fileName) const;
+            bool show(const std::string& windowTitle) const;
+            bool save(const std::string& fileName) const;
 
             ~Screen();
     };

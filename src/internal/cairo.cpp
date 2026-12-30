@@ -1,10 +1,8 @@
 #include "cairo.hpp"
-#include <cairo/cairo.h>
-#include <string>
-#include <stdexcept>
 
-srn::CairoSurface::CairoSurface(int width,int height,Color color){
-    surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32,width,height);
+srn::CairoSurface::CairoSurface(int width, int height, Color color){
+
+    surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, width, height);
     if(cairo_surface_status(surface) != CAIRO_STATUS_SUCCESS){
         clearCairo();
     }
@@ -43,7 +41,7 @@ void srn::CairoSurface::clearCairo(){
 bool srn::CairoSurface::paintSurface(Color color) const {
     if(isReady == false) return false;
 
-    cairo_set_source_rgba(cr,color.getR(),color.getG(),color.getB(),color.getA());
+    cairo_set_source_rgba(cr,color.getR(), color.getG(), color.getB(), color.getA());
     cairo_paint(cr);
 
     if(cairo_status(cr) != CAIRO_STATUS_SUCCESS){

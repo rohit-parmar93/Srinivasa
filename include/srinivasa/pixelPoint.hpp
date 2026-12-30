@@ -7,9 +7,9 @@ namespace srn{
 
         public:
             PixelPoint() = default;
-            PixelPoint(double x,double y);
+            PixelPoint(double x, double y);
             double getX() const;
             double getY() const;
-            void update(double xI,double yI);
+            void update(double xI, double yI);
     };
 }

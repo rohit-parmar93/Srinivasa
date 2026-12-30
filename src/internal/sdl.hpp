@@ -10,16 +10,16 @@ namespace srn{
 
         static int count;
 
-        bool setupSdl(std::string windowTitle,int width,int height);
+        bool setupSdl(std::string windowTitle, int width, int height);
         void clearSdl();
 
         public:
             SdlWindow();
 
             SdlWindow(const SdlWindow&) = delete;
-            SdlWindow& operator =(const SdlWindow&) = delete;
+            SdlWindow& operator = (const SdlWindow&) = delete;
 
-            bool show(std::string windowTitle,unsigned char* pixels,int stride,int width,int height);
+            bool show(std::string windowTitle, unsigned char* pixels, int stride, int width, int height);
             
             ~SdlWindow();
     };

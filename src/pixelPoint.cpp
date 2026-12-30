@@ -4,15 +4,17 @@
 
 void srn::PixelPoint::validate(double xI,double yI){
     if(!std::isfinite(xI)){
-        throw std::invalid_argument("invalid x coordinate of given pixelPoint\n");
+        throw std::invalid_argument("invalid x coordinate given(pixelPoint)\n");
     }
+
     if(!std::isfinite(yI)){
-        throw std::invalid_argument("invalid y coordinate of given pixelPoint\n");
+        throw std::invalid_argument("invalid y coordinate given(pixelPoint)\n");
     }
 }
 
-srn::PixelPoint::PixelPoint(double xI,double yI){
+srn::PixelPoint::PixelPoint(double xI, double yI){
     validate(xI,yI);
+
     x = xI;
     y = yI;
 }

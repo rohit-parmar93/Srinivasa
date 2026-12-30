@@ -10,7 +10,7 @@ namespace srn{
         srn::SdlWindow sdl;
 
         public:
-            Renderer(int width,int height,Color c);
+            Renderer(int width,int height, Color c);
             bool surfaceReady();
             bool updateColor(Color c);
             bool show(std::string windowtitle);

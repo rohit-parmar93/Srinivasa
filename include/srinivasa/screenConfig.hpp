@@ -6,13 +6,12 @@ namespace srn{
         int width = 500,height = 500;
         double scale = 1.00;
 
-        static int checkSize(int val,std::string type);
+        static int checkSize(int val, const std::string& type);
         static double checkScale(double val);
 
         public:
             screenConfig() = default;
-            screenConfig(int width,int height);
-            screenConfig(int width,int height,double scale);
+            screenConfig(int width, int height, double scale = 1.0);
             int getWidth() const;
             int getHeight() const;
             double getScale() const;
