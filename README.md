@@ -1,6 +1,6 @@
 # Srinivasa
 
-A C++20 library for maths and physics visualisation, built on SDL3 and Cairo.
+A C++20 library for mathmatical visualisation, built on SDL3 and Cairo.
 
 It is at an early stage. Today it can:
 
