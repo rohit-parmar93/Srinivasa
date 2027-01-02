@@ -1,5 +1,7 @@
 #include "srinivasa/screen.hpp"
 #include "internal/renderer.hpp"
+#include <stdexcept>
+#include <filesystem>
 
 struct srn::Screen::Impl{
     screenConfig cfg;
@@ -39,12 +41,12 @@ void srn::Screen::updateOrigin(double xI, double yI){
 
 void srn::Screen::updateColor(double rI, double gI, double bI, double aI){
     impl->color.update(rI, gI, bI, aI);
-    impl->renderer.updateColor(impl->color);
+    impl->renderer.paintSurface(impl->color);
 }
 
 void srn::Screen::updateColor(Color colorI){
     impl->color.update(colorI);
-    impl->renderer.updateColor(impl->color);
+    impl->renderer.paintSurface(impl->color);
 }
 
 srn::PixelPoint srn::Screen::toPixel(const Point &P) const {
@@ -63,8 +65,40 @@ bool srn::Screen::save(const std::string& fileName) const {
     return impl->renderer.toPNG(fileName);
 }
 
-bool srn::Screen::show(const std::string& windowTitle) const {
-    return impl->renderer.show(windowTitle);
+bool srn::Screen::play(const srn::animator<srn::Color>& animation, const std::string& windowTitle){
+    if(impl->renderer.openWindow(windowTitle, impl->cfg.getWidth(), impl->cfg.getHeight()) == false) return false;
+
+    bool ok = true;
+    while(ok && impl->renderer.isWindowOpen()){
+        impl->color = animation.getState(impl->renderer.getElapsed());
+        ok = impl->renderer.drawFrame(impl->color);
+        impl->renderer.waitFrame();
+    }
+
+    impl->renderer.close();
+    return ok;
+}
+
+bool srn::Screen::save(const std::string& fileName, const srn::animator<Color>& animation, int fps){
+    if(fps <= 0){
+        throw std::invalid_argument("invalid fps is given\n");
+    }
+
+    int totalFrame = (int)(animation.getDuration()*fps + 0.5);   //x.5 or greater converted to x+1 and less to x, because (int) truncation decimal part toward 0
+  
+    std::filesystem::remove_all(".frames");
+    std::filesystem::create_directory(".frames");
+    for(int currFrame = 0; currFrame<=totalFrame; currFrame++){
+        double elapsed = (double)currFrame/fps;
+        impl->color = animation.getState(elapsed);
+        if(impl->renderer.paintSurface(impl->color) == false) return false;
+        if(impl->renderer.toPNG(".frames/" + std::to_string(currFrame) + ".png") == false) return false;
+    }
+
+    if(impl->renderer.toVideo(".frames", fileName, fps) == false)    return false;
+
+    std::filesystem::remove_all(".frames");
+    return true;
 }
 
 srn::Screen::~Screen() = default;

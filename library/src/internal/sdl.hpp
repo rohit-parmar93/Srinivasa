@@ -7,11 +7,8 @@ namespace srn{
         SDL_Window* window = nullptr;
         SDL_Renderer* renderer = nullptr;
         SDL_Texture* texture = nullptr;
-
+        Uint64 startTime = 0;
         static int count;
-
-        bool setupSdl(std::string windowTitle, int width, int height);
-        void clearSdl();
 
         public:
             SdlWindow();
@@ -19,7 +16,12 @@ namespace srn{
             SdlWindow(const SdlWindow&) = delete;
             SdlWindow& operator = (const SdlWindow&) = delete;
 
-            bool show(std::string windowTitle, unsigned char* pixels, int stride, int width, int height);
+            bool setupSdl(std::string windowTitle, int width, int height);
+            bool isWindowOpen();
+            double getElapsed() const;
+            bool show(const unsigned char* pixels, int stride);
+            void waitFrame() const;
+            void clearSdl();
             
             ~SdlWindow();
     };

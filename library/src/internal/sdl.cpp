@@ -1,5 +1,4 @@
 #include "sdl.hpp"
-#include <stdexcept>
 
 int srn::SdlWindow::count = 0;
 
@@ -30,39 +29,22 @@ bool srn::SdlWindow::setupSdl(std::string windowTitle, int width, int height ){
         return false;
     }
 
+    startTime = SDL_GetTicks();
+
     return true;
 }
 
-bool srn::SdlWindow::show(std::string windowTitle, unsigned char* pixels, int stride, int width, int height){
-    if(setupSdl(windowTitle, width, height) == false) return false;
+bool srn::SdlWindow::isWindowOpen(){
 
-    bool running = true;
-    while(running){
-        SDL_Event e;
-        while(SDL_PollEvent(&e)){
-            if(e.type == SDL_EVENT_QUIT) running = false;
-        }
-
-        if(SDL_UpdateTexture(texture, nullptr, pixels, stride) == false){
-            clearSdl();
-            return false;
-        }
-        
-        if(SDL_RenderTexture(renderer, texture, nullptr, nullptr) == false){
-            clearSdl();
-            return false;
-        }
-
-        if(SDL_RenderPresent(renderer) == false){
-            clearSdl();
-            return false;
-        }
-        SDL_Delay(16);
+    SDL_Event e;
+    while(SDL_PollEvent(&e)){
+        if(e.type == SDL_EVENT_QUIT) return false;
     }
+    return window && renderer && texture;
+}
 
-    clearSdl();
-
-    return true;
+bool srn::SdlWindow::show(const unsigned char* pixels, int stride){
+    return SDL_UpdateTexture(texture, nullptr, pixels, stride) && SDL_RenderTexture(renderer, texture, nullptr, nullptr) && SDL_RenderPresent(renderer);
 }
 
 void srn::SdlWindow::clearSdl(){
@@ -80,6 +62,14 @@ void srn::SdlWindow::clearSdl(){
         SDL_DestroyWindow(window);
         window = nullptr;
     }
+}
+
+double srn::SdlWindow::getElapsed() const{
+    return (SDL_GetTicks() - startTime) / 1000.0;
+}
+
+void srn::SdlWindow::waitFrame() const{
+    SDL_Delay(16);
 }
 
 srn::SdlWindow::~SdlWindow(){

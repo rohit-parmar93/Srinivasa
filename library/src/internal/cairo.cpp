@@ -42,6 +42,7 @@ bool srn::CairoSurface::paintSurface(Color color) const {
     if(isReady == false) return false;
 
     cairo_set_source_rgba(cr,color.getR(), color.getG(), color.getB(), color.getA());
+    cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
     cairo_paint(cr);
 
     if(cairo_status(cr) != CAIRO_STATUS_SUCCESS){
